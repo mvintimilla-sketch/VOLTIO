@@ -63,7 +63,7 @@
     flex-wrap:wrap;
   }
   .brand-row{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
-  .brand{display:flex;align-items:baseline;gap:6px;}
+  .brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;}
   .brand-volt{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:var(--fs-hero);letter-spacing:0.01em;color:var(--volt-ink);}
   .country-select{position:absolute;top:0;right:0;}
   .site-nav{
@@ -643,28 +643,39 @@
   .sim-switch input:checked + .sim-switch-track{background:rgba(198,255,61,0.2);border-color:var(--volt);}
   .sim-switch input:checked + .sim-switch-track::after{transform:translateX(20px);background:var(--volt);}
   .sim-switch input:focus-visible + .sim-switch-track{outline:2px solid var(--volt);outline-offset:2px;}
-  .sim-pico{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
-  .sim-pico label{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);color:var(--text-dim);}
-  .sim-pico input{height:44px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:var(--fs-base);}
-  .sim-sticky{
-    position:sticky;bottom:0;z-index:6;margin:18px -28px -28px;padding:12px 28px;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:var(--surface-2);border-top:1px solid rgba(198,255,61,0.35);
-    box-shadow:0 -8px 24px rgba(0,0,0,0.35);
+  /* Resultado: aparece al elegir plazo y entrada; la cuota en grande y el detalle plegado */
+  .sim-wait{
+    border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;
+    color:var(--text-dim);font-size:var(--fs-base);
   }
-  .sim-sticky-nums{display:flex;gap:20px;}
-  .sim-sticky-nums div{display:flex;flex-direction:column;}
-  .sim-sticky-nums span{font-size:var(--fs-xs);color:var(--text-dim);}
-  .sim-sticky-nums b{font-family:'JetBrains Mono',monospace;font-size:var(--fs-lg);color:var(--volt-ink);}
-  .sim-sticky-nums div + div b{color:var(--text);}
-  .sim-sticky-btn{background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-family:'Inter',sans-serif;font-size:var(--fs-sm);font-weight:600;cursor:pointer;white-space:nowrap;}
+  .sim-hero{
+    background:rgba(198,255,61,0.08);border:1px solid rgba(198,255,61,0.4);border-radius:14px;
+    padding:18px 20px;display:flex;flex-direction:column;gap:14px;scroll-margin:24px;
+  }
+  .sim-hero span{font-size:var(--fs-sm);color:var(--text-dim);display:block;}
+  .sim-hero-main b{display:block;font-family:'JetBrains Mono',monospace;font-size:var(--fs-hero);line-height:1.1;color:var(--volt-ink);margin-top:2px;}
+  .sim-hero b small{font-family:'Inter',sans-serif;font-size:var(--fs-base);font-weight:500;color:var(--text-dim);}
+  .sim-hero-sub{font-size:var(--fs-xs);color:var(--text-faint);margin-top:6px;}
+  .sim-hero-net{border-top:1px solid rgba(198,255,61,0.25);padding-top:12px;}
+  .sim-hero-net b{display:block;font-family:'JetBrains Mono',monospace;font-size:var(--fs-xl);color:var(--text);margin-top:2px;}
+  .sim-hero-hint{border-top:1px solid rgba(198,255,61,0.25);padding-top:12px;font-size:var(--fs-sm);color:var(--text-dim);}
+  .sim-detail-toggle{
+    align-self:flex-start;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);
+    padding:10px 14px;font-family:'Inter',sans-serif;font-size:var(--fs-sm);font-weight:600;cursor:pointer;
+  }
+  .sim-detail{display:none;margin-top:12px;}
+  .sim-detail.open{display:block;}
   @media(max-width:640px){
     .sim-chips{gap:6px;}
     .sim-chip{font-size:var(--fs-base);min-height:50px;}
-    .sim-sticky{margin:18px -16px -24px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
-    .sim-sticky-nums{gap:16px;}
+    .sim-hero{padding:16px;}
   }
-  @media print{ .sim-sticky{display:none !important;} }
+  @media print{
+    .sim-detail{display:block !important;}
+    .sim-detail-toggle{display:none !important;}
+    .sim-hero{background:#f4f4f4 !important;border-color:#ddd !important;}
+    .sim-hero b, .sim-hero span{color:#111 !important;}
+  }
 
   /* GUÍA DE COMPRA — "¿Qué auto te conviene?" (en línea, sin modal) */
   .guide{
@@ -675,8 +686,11 @@
   .guide-title{font-size:var(--fs-xl);color:var(--text);}
   .guide-title em{font-style:normal;color:var(--volt-ink);}
   .guide-sub{margin:6px 0 0;color:var(--text-dim);font-size:var(--fs-base);line-height:1.5;max-width:560px;}
-  .guide-step-count{font-size:var(--fs-sm);color:var(--text-faint);font-weight:600;white-space:nowrap;}
-  .guide-progress{height:5px;background:var(--surface-2);border-radius:4px;margin:20px 0 22px;overflow:hidden;}
+  .guide-step-count{
+    font-family:'Space Grotesk',sans-serif;font-size:var(--fs-base);font-weight:700;color:var(--volt-ink);white-space:nowrap;
+    background:rgba(198,255,61,0.1);border:1px solid rgba(198,255,61,0.35);border-radius:20px;padding:6px 14px;
+  }
+  .guide-progress{height:6px;background:var(--surface-2);border-radius:4px;margin:20px 0 22px;overflow:hidden;}
   .guide-progress-fill{height:100%;background:var(--volt);border-radius:4px;transition:width .25s ease;}
   .guide-q{font-family:'Space Grotesk',sans-serif;font-size:var(--fs-lg);font-weight:600;color:var(--text);margin:0 0 4px;}
   .guide-help{color:var(--text-faint);font-size:var(--fs-sm);margin:0 0 16px;}
@@ -879,7 +893,7 @@
     </div>
     <div>
       <div class="brand-row">
-        <div class="brand"><span class="brand-volt">VOLTIO</span></div>
+        <a class="brand" href="./" id="brandHome" aria-label="Voltio: ir al inicio"><span class="brand-volt">VOLTIO</span></a>
       </div>
       <h1 class="title">El comparador <em>más completo</em> de autos eléctricos e híbridos</h1>
       <div class="hero-search" id="heroSearch">
@@ -2363,7 +2377,7 @@ function renderGuide(){
         </div>
         <div class="guide-step-count">Pregunta ${step+1} de ${GUIDE_STEPS.length}</div>
       </div>
-      <div class="guide-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${GUIDE_STEPS.length}" aria-valuenow="${step}"><div class="guide-progress-fill" style="width:${Math.round(step/GUIDE_STEPS.length*100)}%"></div></div>
+      <div class="guide-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${GUIDE_STEPS.length}" aria-valuenow="${step+1}"><div class="guide-progress-fill" style="width:${Math.round((step+1)/GUIDE_STEPS.length*100)}%"></div></div>
       <p class="guide-q">${st.q}</p>
       ${st.help ? `<p class="guide-help">${st.help}</p>` : ''}
       ${st.multi ? `
@@ -2525,26 +2539,26 @@ function openSimulator(rank){
       <div class="sim-controls sim-controls-v2">
         <div class="sim-field">
           <div class="sim-lbl">Plazo del crédito</div>
-          <input type="hidden" id="simTerm" value="48">
+          <input type="hidden" id="simTerm" value="">
           <div class="sim-chips" data-target="simTerm">
-            ${[24,36,48,60,72].map(v=>`<button type="button" class="sim-chip ${v===48?'on':''}" data-v="${v}" aria-pressed="${v===48}">${v}<small>meses</small></button>`).join('')}
+            ${[24,36,48,60,72].map(v=>`<button type="button" class="sim-chip" data-v="${v}" aria-pressed="false">${v}<small>meses</small></button>`).join('')}
           </div>
         </div>
         <div class="sim-field">
           <div class="sim-lbl">Entrada <span class="sim-lbl-val" id="simDownAmt"></span></div>
-          <input type="hidden" id="simDown" value="20">
+          <input type="hidden" id="simDown" value="">
           <div class="sim-chips" data-target="simDown">
-            ${[10,20,30,40,50].map(v=>`<button type="button" class="sim-chip ${v===20?'on':''}" data-v="${v}" aria-pressed="${v===20}">${v}%</button>`).join('')}
+            ${[10,20,30,40,50].map(v=>`<button type="button" class="sim-chip" data-v="${v}" aria-pressed="false">${v}%</button>`).join('')}
           </div>
         </div>
         <div class="sim-field">
           <div class="sim-lbl">¿Cuánto manejas al mes?</div>
           <div class="sim-chips sim-chips-3" data-target="simKm">
-            ${[[600,'Poco'],[1200,'Normal'],[2000,'Mucho']].map(([v,l])=>`<button type="button" class="sim-chip ${v===1200?'on':''}" data-v="${v}" aria-pressed="${v===1200}">${l}<small>${fmtMoney(v).slice(1)} km</small></button>`).join('')}
+            ${[[600,'Poco'],[1200,'Normal'],[2000,'Mucho']].map(([v,l])=>`<button type="button" class="sim-chip" data-v="${v}" aria-pressed="false">${l}<small>${fmtMoney(v).slice(1)} km</small></button>`).join('')}
           </div>
           <div class="sim-stepper">
             <button type="button" class="sim-step" data-step="-100" aria-label="Restar 100 km">−</button>
-            <input type="number" id="simKm" value="1200" min="0" step="100" inputmode="numeric" aria-label="Km recorridos al mes">
+            <input type="number" id="simKm" value="" placeholder="Otra cifra" min="0" step="100" inputmode="numeric" aria-label="Km recorridos al mes">
             <span class="sim-step-unit">km/mes</span>
             <button type="button" class="sim-step" data-step="100" aria-label="Sumar 100 km">+</button>
           </div>
@@ -2552,10 +2566,6 @@ function openSimulator(rank){
         ${c.fuelType==='EV' ? `
         <div class="sim-field">
           <label class="sim-switch"><input type="checkbox" id="simQuito"><span class="sim-switch-track" aria-hidden="true"></span><span>Vivo en Quito: este auto me libra del pico y placa</span></label>
-          <div id="simPicoInputs" class="sim-pico" style="display:none;">
-            <label>Días afectados al mes<input type="number" id="simPicoDays" value="4" min="0" max="20" inputmode="numeric"></label>
-            <label>Lo que te cuesta cada día ($)<input type="number" id="simPicoCost" value="6" min="0" inputmode="numeric"></label>
-          </div>
         </div>` : `
         <div class="sim-field">
           <p style="font-size:var(--fs-sm);color:var(--text-faint);margin:0;">Este auto no aplica para la exención de pico y placa en Quito: solo los eléctricos 100% puros están exentos.</p>
@@ -2564,7 +2574,7 @@ function openSimulator(rank){
 
       <div class="sim-result" id="simResult"></div>
 
-      <div class="modal-actions" style="margin-top:16px;">
+      <div class="modal-actions" id="simActions" style="margin-top:16px;display:none;">
         <button class="secondary" id="simPdfBtn">⬇ Descargar cuota en PDF</button>
       </div>
 
@@ -2572,14 +2582,6 @@ function openSimulator(rank){
         Tasa fija referencial 15,6% anual, sistema de amortización francés. Seguro estimado con prima de 2,9% anual sobre el valor asegurado, aplicando depreciación estándar de la industria (0% año 1, -10% año 2, -20% año 3, -30% año 4, -40% año 5, -50% año 6+) y promediado en una cuota fija mensual. Ahorros de combustible, mantenimiento, matrícula y pico y placa son estimaciones referenciales, no ofertas de ninguna entidad financiera o aseguradora.
       </p>
 
-      <!-- Barra fija: el resultado se ve siempre mientras se ajustan los controles -->
-      <div class="sim-sticky" id="simSticky">
-        <div class="sim-sticky-nums">
-          <div><span>Cuota mensual</span><b id="simStickyPay"></b></div>
-          <div id="simStickyNetWrap"><span>Con ahorros</span><b id="simStickyNet"></b></div>
-        </div>
-        <button type="button" class="sim-sticky-btn" id="simStickyDetail">Ver detalle ↓</button>
-      </div>
     </div>
   `;
   document.getElementById('modalOverlay').classList.add('show');
@@ -2588,7 +2590,8 @@ function openSimulator(rank){
   document.getElementById('modalBox').scrollTop = 0;
   document.getElementById('modalCloseBtn2').onclick = closeModal;
   document.getElementById('simPdfBtn').onclick = ()=>printModal();
-  ['simKm','simQuito','simPicoDays','simPicoCost'].forEach(id=>{
+  simDetailOpen = false; simShown = '';
+  ['simKm','simQuito'].forEach(id=>{
     const el = document.getElementById(id);
     if(el) el.addEventListener('input', ()=>{ if(id==='simKm') syncSimChips('simKm'); recalcSimulator(); });
   });
@@ -2608,28 +2611,37 @@ function openSimulator(rank){
       syncSimChips('simKm'); recalcSimulator();
     };
   });
-  document.getElementById('simStickyDetail').onclick = ()=>document.getElementById('simResult').scrollIntoView({behavior:'smooth', block:'start'});
   if(document.getElementById('simQuito')){
-    document.getElementById('simQuito').addEventListener('change', (e)=>{
-      document.getElementById('simPicoInputs').style.display = e.target.checked ? 'flex' : 'none';
-      recalcSimulator();
-    });
+    document.getElementById('simQuito').addEventListener('change', recalcSimulator);
   }
   recalcSimulator();
 }
+// Pico y placa en Quito: estimación fija (rige 1 día hábil por semana ≈ 4 días/mes; $6 = taxi/transporte de ese día)
+const PICO_DAYS_EST = 4, PICO_COST_EST = 6;
+let simDetailOpen = false, simShown = '';
 function recalcSimulator(){
   const c = currentSimCar;
   if(!c) return;
-  const term = parseInt(document.getElementById('simTerm').value);
-  const downPct = parseInt(document.getElementById('simDown').value);
-  const km = parseFloat(document.getElementById('simKm').value) || 0;
+  const termV = document.getElementById('simTerm').value, downV = document.getElementById('simDown').value;
+  const kmV = document.getElementById('simKm').value;
+  const term = parseInt(termV), downPct = parseInt(downV);
+  const hasLoan = termV!=='' && downV!=='';
+  const hasKm = kmV!=='' && !isNaN(parseFloat(kmV));
+  const km = hasKm ? parseFloat(kmV) : 0;
   const quito = document.getElementById('simQuito')?.checked || false;
-  const picoDays = parseFloat(document.getElementById('simPicoDays')?.value) || 0;
-  const picoCost = parseFloat(document.getElementById('simPicoCost')?.value) || 0;
 
   const price = c.price;
-  const downAmount = price * (downPct/100);
-  document.getElementById('simDownAmt').textContent = fmtMoney(downAmount);
+  const downAmount = downV!=='' ? price * (downPct/100) : null;
+  document.getElementById('simDownAmt').textContent = downAmount!=null ? fmtMoney(downAmount) : '';
+  const result = document.getElementById('simResult');
+  document.getElementById('simActions').style.display = hasLoan ? '' : 'none';
+  if(!hasLoan){
+    const falta = [termV===''?'el plazo':null, downV===''?'la entrada':null].filter(Boolean).join(' y ');
+    result.innerHTML = `<div class="sim-wait">Elige ${falta} para ver tu cuota.</div>`;
+    simShown = '';
+    return;
+  }
+
   const principal = price - downAmount;
   const creditPayment = frenchPayment(principal, LOAN_RATE_ANNUAL, term);
   const insurancePayment = avgMonthlyInsurance(price, term);
@@ -2637,42 +2649,70 @@ function recalcSimulator(){
 
   const isEV = c.fuelType==='EV';
   const cpk = costPerKm(c);
-  const fuelSavings = cpk!=null ? km*(GASOLINE_COST_KM - cpk) : null;
+  const fuelSavings = (hasKm && cpk!=null) ? km*(GASOLINE_COST_KM - cpk) : null;
   // Mantenimiento reducido y matrícula de ~$10 son beneficios solo de eléctricos puros (ver FAQ de exenciones);
   // los híbridos tienen exoneraciones parciales y variables que no podemos estimar con una regla única.
   const maintSavings = isEV ? GAS_MAINT_MONTHLY - EV_MAINT_MONTHLY : 0;
   const matriculaSavings = isEV ? (price * IPVM_RATE_APPROX - EV_MATRICULA_FLAT) / 12 : 0;
-  const picoSavings = quito ? picoDays*picoCost : 0;
+  const picoSavings = (isEV && quito) ? PICO_DAYS_EST*PICO_COST_EST : 0;
   const totalSavings = (fuelSavings||0) + maintSavings + matriculaSavings + picoSavings;
   const netCost = totalPayment - totalSavings;
   const m2 = n => fmtMoney(n, 2);
   const na = '<span style="color:var(--text-faint);font-weight:400;">No aplica (solo eléctricos)</span>';
+  // El ahorro aparece cuando ya sabemos cuánto maneja
+  const showSavings = hasKm && totalSavings > 0;
+  const what = isEV ? ['electricidad', 'mantenimiento', 'matrícula'].concat(quito ? ['pico y placa'] : []) : ['combustible'];
+  const whatTxt = what.length > 1 ? what.slice(0, -1).join(', ') + ' y ' + what[what.length-1] : what[0];
 
-  document.getElementById('simResult').innerHTML = `
-    <div class="sim-block">
-      <div class="sim-row"><span>Entrada (${downPct}%)</span><b>${fmtMoney(downAmount)}</b></div>
-      <div class="sim-row"><span>Monto a financiar</span><b>${fmtMoney(principal)}</b></div>
-      <div class="sim-row"><span>Cuota de crédito (15,6% anual, ${term} meses)</span><b>${m2(creditPayment)}</b></div>
-      <div class="sim-row"><span>Cuota de seguro (promedio mensual)</span><b>${m2(insurancePayment)}</b></div>
-      <div class="sim-row sim-total"><span>Cuota mensual total</span><b>${m2(totalPayment)}</b></div>
+  result.innerHTML = `
+    <div class="sim-hero" id="simHero">
+      <div class="sim-hero-main">
+        <span>Tu cuota</span>
+        <b>${fmtMoney(totalPayment)}<small> al mes</small></b>
+        <div class="sim-hero-sub">${term} meses · entrada ${downPct}% (${fmtMoney(downAmount)}) · incluye seguro</div>
+      </div>
+      ${showSavings ? `
+      <div class="sim-hero-net">
+        <span>Con lo que ahorras en ${whatTxt}</span>
+        <b>${fmtMoney(netCost)}<small> al mes</small></b>
+      </div>` : (!hasKm && (isEV || cpk!=null) ? `<div class="sim-hero-hint">Elige cuánto manejas para ver cuánto ahorras frente a un auto a gasolina.</div>` : '')}
+      <button type="button" class="sim-detail-toggle" id="simDetailToggle" aria-expanded="${simDetailOpen}">${simDetailOpen ? 'Ocultar detalle ▴' : 'Ver detalle ▾'}</button>
     </div>
-    <div class="sim-block savings">
-      <div class="sim-block-title">Ahorros mensuales estimados</div>
-      <div class="sim-row"><span>${isEV?'Electricidad':'Combustible'} vs. gasolina (${km} km/mes)</span><b>${fuelSavings!=null?m2(fuelSavings):'Dato insuficiente'}</b></div>
-      <div class="sim-row"><span>Mantenimiento (EV vs. gasolina)</span><b>${isEV?m2(maintSavings):na}</b></div>
-      <div class="sim-row"><span>Matrícula (exoneración IPVM)</span><b>${isEV?m2(matriculaSavings):na}</b></div>
-      ${quito?`<div class="sim-row"><span>Pico y placa evitado (${picoDays} días × $${picoCost})</span><b>${m2(picoSavings)}</b></div>`:''}
-      <div class="sim-row sim-total"><span>Ahorro mensual total</span><b>${m2(totalSavings)}</b></div>
-      ${isEV?'':'<p style="font-size:var(--fs-xs);color:var(--text-faint);margin:8px 0 0;">Los híbridos tienen exoneraciones tributarias parciales que varían por modelo: confirma con el concesionario.</p>'}
-    </div>
-    <div class="sim-net">
-      <span>Costo neto mensual real</span>
-      <b>${m2(netCost)}</b>
+    <div class="sim-detail ${simDetailOpen ? 'open' : ''}" id="simDetail">
+      <div class="sim-block">
+        <div class="sim-row"><span>Entrada (${downPct}%)</span><b>${fmtMoney(downAmount)}</b></div>
+        <div class="sim-row"><span>Monto a financiar</span><b>${fmtMoney(principal)}</b></div>
+        <div class="sim-row"><span>Cuota de crédito (15,6% anual, ${term} meses)</span><b>${m2(creditPayment)}</b></div>
+        <div class="sim-row"><span>Cuota de seguro (promedio mensual)</span><b>${m2(insurancePayment)}</b></div>
+        <div class="sim-row sim-total"><span>Cuota mensual total</span><b>${m2(totalPayment)}</b></div>
+      </div>
+      ${hasKm ? `
+      <div class="sim-block savings">
+        <div class="sim-block-title">Ahorros mensuales estimados</div>
+        <div class="sim-row"><span>${isEV ? 'Electricidad' : 'Combustible'} vs. gasolina (${fmtMoney(km).slice(1)} km/mes)</span><b>${fuelSavings!=null ? m2(fuelSavings) : 'Dato insuficiente'}</b></div>
+        <div class="sim-row"><span>Mantenimiento (EV vs. gasolina)</span><b>${isEV ? m2(maintSavings) : na}</b></div>
+        <div class="sim-row"><span>Matrícula (exoneración IPVM)</span><b>${isEV ? m2(matriculaSavings) : na}</b></div>
+        ${picoSavings ? `<div class="sim-row"><span>Pico y placa evitado (estimado: ${PICO_DAYS_EST} días al mes × ${fmtMoney(PICO_COST_EST)} de transporte)</span><b>${m2(picoSavings)}</b></div>` : ''}
+        <div class="sim-row sim-total"><span>Ahorro mensual total</span><b>${m2(totalSavings)}</b></div>
+        ${isEV ? '' : '<p style="font-size:var(--fs-xs);color:var(--text-faint);margin:8px 0 0;">Los híbridos tienen exoneraciones tributarias parciales que varían por modelo: confirma con el concesionario.</p>'}
+      </div>
+      ${showSavings ? `<div class="sim-net"><span>Costo neto mensual real</span><b>${m2(netCost)}</b></div>` : ''}` : ''}
     </div>
   `;
-  document.getElementById('simStickyPay').textContent = fmtMoney(totalPayment);
-  document.getElementById('simStickyNet').textContent = fmtMoney(netCost);
-  document.getElementById('simStickyNetWrap').style.display = totalSavings > 0 ? '' : 'none';
+  document.getElementById('simDetailToggle').onclick = ()=>{
+    simDetailOpen = !simDetailOpen;
+    document.getElementById('simDetail').classList.toggle('open', simDetailOpen);
+    const t = document.getElementById('simDetailToggle');
+    t.setAttribute('aria-expanded', String(simDetailOpen));
+    t.textContent = simDetailOpen ? 'Ocultar detalle ▴' : 'Ver detalle ▾';
+  };
+  // Cuando aparece la cuota (o el ahorro) por primera vez y queda fuera de la pantalla, se lleva a la vista
+  const state = showSavings ? 'net' : 'pay';
+  if(state !== simShown){
+    simShown = state;
+    const hero = document.getElementById('simHero'), r = hero.getBoundingClientRect();
+    if(r.bottom > window.innerHeight || r.top < 0) hero.scrollIntoView({behavior:'smooth', block:'center'});
+  }
 }
 // Marca el botón que coincide con el valor actual (en km, ninguno si se escribió una cifra propia)
 function syncSimChips(target){
@@ -2747,6 +2787,18 @@ document.addEventListener('click', (e)=>{ if(!navCompares.contains(e.target)) cl
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeComparesMenu(); });
 document.getElementById('revealCatalogBtn').onclick = ()=>revealCatalog(true);
 document.getElementById('navCatalogLink').onclick = (e)=>{ e.preventDefault(); revealCatalog(true); };
+
+// ---- LOGO → INICIO: cierra lo que esté abierto y vuelve arriba ----
+document.getElementById('brandHome').onclick = e=>{
+  e.preventDefault();
+  closeModal();
+  document.getElementById('compareSection').classList.remove('show');
+  document.body.classList.remove('nav-open');
+  closeComparesMenu();
+  document.getElementById('heroSearch').classList.remove('open');
+  if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo({top:0, behavior:'smooth'});
+};
 
 // ---- MENÚ ☰ (celular) ----
 const navBurger = document.getElementById('navBurger');
