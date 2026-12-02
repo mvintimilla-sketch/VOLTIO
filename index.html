@@ -676,6 +676,14 @@
   @media(max-width:640px){
     .guide{padding:20px 16px;}
     .guide-options{grid-template-columns:1fr;}
+    /* "Continuar" siempre a la vista en celular: queda pegado abajo mientras se recorre la pregunta */
+    .guide-nav-main{
+      position:sticky;bottom:0;z-index:5;flex-wrap:wrap;gap:10px 18px;
+      margin:18px -16px -20px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+      background:linear-gradient(to top, var(--surface) 75%, rgba(0,0,0,0));
+      border-radius:0 0 var(--radius) var(--radius);
+    }
+    .guide-nav-main .btn-wizard{width:100%;justify-content:center;margin-top:0;}
     .guide-options.guide-styles{grid-template-columns:repeat(2,1fr);}
   }
 
@@ -757,8 +765,8 @@
   @media(max-width:420px){
     .grid{grid-template-columns:1fr;}
   }
-  body{overflow-x:hidden;}
-  .wrap{overflow-x:hidden;}
+  body{overflow-x:hidden;overflow-x:clip;}
+  .wrap{overflow-x:hidden;overflow-x:clip;}
 </style>
 <script type="application/ld+json">
 {
@@ -2279,6 +2287,12 @@ function guideMonthly(price){
   return credit + avgMonthlyInsurance(price, 48);
 }
 
+const guideAnswered = st => st.multi ? (guideState.a.styles||[]).length>0 : guideState.a[st.key]!=null;
+// Al cambiar de pregunta, si el inicio de la guía quedó fuera de la pantalla, se vuelve a él
+function guideScrollTop(){
+  const g = document.getElementById('guia');
+  if(g && g.getBoundingClientRect().top < 0) g.scrollIntoView({behavior:'smooth', block:'start'});
+}
 function renderGuide(){
   const root = document.getElementById('guideRoot');
   const {step, a} = guideState;
@@ -2298,18 +2312,23 @@ function renderGuide(){
       ${st.multi ? `
       <div class="guide-options guide-styles">
         ${GUIDE_STYLES.map(s=>{ const on = (a.styles||[]).includes(s.v); return `<button class="guide-option guide-style ${on?'selected':''}" data-gstyle="${s.v}" aria-pressed="${on}">${guideSilhouette(s)}<span class="guide-style-lbl">${s.lbl}</span></button>`; }).join('')}
-      </div>
-      <div class="guide-nav">
-        <button class="btn-wizard" id="guideNext" ${(a.styles||[]).filter(v=>v!=='any').length?'':'disabled'}>Continuar →</button>
-        <button class="guide-link" id="guideAny">Me da igual el estilo</button>
       </div>` : `
       <div class="guide-options">
-        ${st.opts.map(o=>`<button class="guide-option ${a[st.key]===o.v?'selected':''}" data-gval="${o.v}">${o.lbl}${o.sub?`<small>${o.sub}</small>`:''}</button>`).join('')}
+        ${st.opts.map(o=>`<button class="guide-option ${a[st.key]===o.v?'selected':''}" data-gval="${o.v}" aria-pressed="${a[st.key]===o.v}">${o.lbl}${o.sub?`<small>${o.sub}</small>`:''}</button>`).join('')}
       </div>`}
       ${st.quito ? `<label class="guide-check"><input type="checkbox" id="guideQuito" ${guideState.quito?'checked':''}> Vivo o trabajo en Quito (pico y placa)</label>` : ''}
-      ${step>0 ? `<div class="guide-nav"><button class="guide-link" id="guideBack">← Volver</button></div>` : ''}`;
+      <div class="guide-nav guide-nav-main">
+        <button class="btn-wizard" id="guideNext" ${guideAnswered(st)?'':'disabled'}>${step===GUIDE_STEPS.length-1?'Ver mi resultado →':'Continuar →'}</button>
+        ${st.multi ? `<button class="guide-link" id="guideAny">Me da igual el estilo</button>` : ''}
+        ${step>0 ? `<button class="guide-link" id="guideBack">← Volver</button>` : ''}
+      </div>`;
+    // Una opción por pregunta: tocar marca la respuesta; se avanza con "Continuar"
     root.querySelectorAll('[data-gval]').forEach(btn=>{
-      btn.onclick = ()=>{ a[st.key] = btn.dataset.gval; guideState.step++; renderGuide(); };
+      btn.onclick = ()=>{
+        a[st.key] = btn.dataset.gval;
+        root.querySelectorAll('[data-gval]').forEach(b=>{ const on = b===btn; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', String(on)); });
+        document.getElementById('guideNext').disabled = false;
+      };
     });
     // Pregunta de estilo: selección múltiple
     root.querySelectorAll('[data-gstyle]').forEach(btn=>{
@@ -2322,13 +2341,13 @@ function renderGuide(){
       };
     });
     const next = document.getElementById('guideNext');
-    if(next) next.onclick = ()=>{ guideState.step++; renderGuide(); };
+    if(next) next.onclick = ()=>{ if(!guideAnswered(st)) return; guideState.step++; renderGuide(); guideScrollTop(); };
     const any = document.getElementById('guideAny');
-    if(any) any.onclick = ()=>{ a.styles = ['any']; guideState.step++; renderGuide(); };
+    if(any) any.onclick = ()=>{ a.styles = ['any']; guideState.step++; renderGuide(); guideScrollTop(); };
     const q = document.getElementById('guideQuito');
     if(q) q.onchange = e=>{ guideState.quito = e.target.checked; };
     const back = document.getElementById('guideBack');
-    if(back) back.onclick = ()=>{ guideState.step--; renderGuide(); };
+    if(back) back.onclick = ()=>{ guideState.step--; renderGuide(); guideScrollTop(); };
     return;
   }
   // Resultado
