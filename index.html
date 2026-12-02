@@ -77,6 +77,60 @@
     transition:color .15s ease, border-color .15s ease;
   }
   .site-nav-link:hover{color:var(--text);border-bottom-color:var(--volt-dim);}
+
+  /* BUSCADOR DE MODELOS EN LA PORTADA */
+  .hero-search{position:relative;margin-top:20px;max-width:560px;}
+  .hero-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-faint);pointer-events:none;}
+  .hero-search input{
+    width:100%;box-sizing:border-box;padding:13px 14px 13px 42px;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    color:var(--text);font-family:'Inter',sans-serif;font-size:var(--fs-base);
+  }
+  .hero-search input:focus{outline:none;border-color:var(--volt-dim);}
+  .hero-search input::placeholder{color:var(--text-faint);}
+  .hero-search-results{
+    display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:45;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:6px;box-shadow:0 10px 30px rgba(0,0,0,0.45);max-height:60vh;overflow-y:auto;
+  }
+  .hero-search.open .hero-search-results{display:block;}
+  .search-row{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;
+    background:none;border:none;text-align:left;cursor:pointer;padding:10px 10px;border-radius:8px;
+    font-family:'Inter',sans-serif;color:var(--text);
+  }
+  .search-row:hover, .search-row.active{background:var(--surface-2);}
+  .search-row-name{font-size:var(--fs-base);font-weight:600;}
+  .search-row-name small{color:var(--text-faint);font-weight:400;}
+  .search-row-meta{font-size:var(--fs-xs);color:var(--text-faint);margin-top:2px;}
+  .search-row-price{font-family:'JetBrains Mono',monospace;font-size:var(--fs-sm);color:var(--volt-ink);white-space:nowrap;}
+  .search-empty{padding:12px 10px;font-size:var(--fs-sm);color:var(--text-dim);}
+
+  /* MENÚ ☰ (solo celular) */
+  .nav-burger{display:none;}
+  @media(max-width:640px){
+    header.hero{padding:16px 0 22px;}
+    .brand-row{margin-bottom:14px;min-height:40px;}
+    .country-select{top:16px;right:50px;}
+    .country-btn{padding:7px 11px;font-size:var(--fs-sm);}
+    .nav-burger{
+      display:flex;flex-direction:column;justify-content:center;gap:5px;
+      position:absolute;top:16px;right:0;width:40px;height:40px;padding:0 9px;box-sizing:border-box;
+      background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:pointer;
+    }
+    .nav-burger span{display:block;height:2px;background:var(--text);border-radius:2px;transition:transform .2s ease, opacity .2s ease;}
+    body.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    body.nav-open .nav-burger span:nth-child(2){opacity:0;}
+    body.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    /* En celular el botón de la guía sobra: la guía empieza justo debajo */
+    #openWizardBtn{display:none;}
+    .site-nav{display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 10px;}
+    body.nav-open .site-nav{display:flex;}
+    .site-nav-link{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-md);}
+    .site-nav-link:hover{border-bottom-color:var(--line);}
+    .nav-compares-btn{width:100%;justify-content:space-between;}
+    .nav-compares.open .nav-compares-btn{border-bottom-color:var(--line);}
+  }
   .country-btn{
     display:flex;align-items:center;gap:8px;
     background:var(--surface);border:1px solid var(--line);border-radius:20px;
@@ -412,7 +466,8 @@
   @media(max-width:640px){
     /* En celular el panel se ancla al menú completo, no al botón, para no salirse de la pantalla */
     .nav-compares{position:static;}
-    .nav-compares-panel{left:0;right:0;width:auto;top:calc(100% + 4px);}
+    /* Dentro del menú ☰ las comparaciones se despliegan en línea, no flotando */
+    .nav-compares-panel{position:static;width:auto;box-shadow:none;margin:6px 0 4px;}
   }
   .popular-compare-row{
     display:block;width:100%;text-align:left;background:none;border:none;cursor:pointer;
@@ -675,7 +730,7 @@
     h1.title{font-size:var(--fs-2xl);}
     .brand-volt{font-size:var(--fs-2xl);}
     .brand-row{gap:10px;}
-    .country-dropdown{right:auto;left:0;}
+    .country-dropdown{right:0;left:auto;}
     .grid{grid-template-columns:1fr 1fr;}
     .specs-row{flex-wrap:wrap;gap:10px;}
     .sim-controls{grid-template-columns:1fr;}
@@ -746,6 +801,7 @@
 <div class="wrap" id="top">
 
   <header class="hero">
+    <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
     <div class="country-select" id="countrySelect">
       <button class="country-btn" id="countryBtn">🇪🇨 Ecuador <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="country-dropdown" id="countryDropdown">
@@ -761,6 +817,11 @@
         <div class="brand"><span class="brand-volt">VOLTIO</span></div>
       </div>
       <h1 class="title">El comparador <em>más completo</em> de autos eléctricos e híbridos</h1>
+      <div class="hero-search" id="heroSearch">
+        <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="heroSearchInput" placeholder="Busca un modelo: Yuan Pro, Tiggo 7, RAV4…" autocomplete="off" aria-label="Buscar un modelo" aria-controls="heroSearchResults">
+        <div class="hero-search-results" id="heroSearchResults" role="listbox"></div>
+      </div>
       <button class="btn-wizard" id="openWizardBtn">🎯 ¿Qué auto te conviene?</button>
     </div>
     <div class="hero-stat" id="heroStat" style="display:none;">
@@ -769,15 +830,14 @@
     </div>
   </header>
 
-  <nav class="site-nav">
+  <nav class="site-nav" id="siteNav">
     <a href="#guia" class="site-nav-link">Guía de compra</a>
     <div class="nav-compares" id="navCompares">
       <button class="site-nav-link nav-compares-btn" id="navComparesBtn" aria-expanded="false" aria-controls="popularComparesGrid">Comparaciones populares <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="nav-compares-panel" id="popularComparesGrid" role="menu"></div>
     </div>
     <a href="#" class="site-nav-link" id="navCatalogLink">Catálogo completo</a>
-    <a href="#faq-electricos" class="site-nav-link">FAQ Eléctricos</a>
-    <a href="#faq-hibridos" class="site-nav-link">FAQ Híbridos</a>
+    <a href="#faq-electricos" class="site-nav-link">Preguntas frecuentes</a>
     <a href="#blog" class="site-nav-link">Blog</a>
   </nav>
 
@@ -2558,6 +2618,70 @@ document.addEventListener('click', (e)=>{ if(!navCompares.contains(e.target)) cl
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeComparesMenu(); });
 document.getElementById('revealCatalogBtn').onclick = ()=>revealCatalog(true);
 document.getElementById('navCatalogLink').onclick = (e)=>{ e.preventDefault(); revealCatalog(true); };
+
+// ---- MENÚ ☰ (celular) ----
+const navBurger = document.getElementById('navBurger');
+const setNavOpen = open=>{
+  document.body.classList.toggle('nav-open', open);
+  navBurger.setAttribute('aria-expanded', String(open));
+  navBurger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+};
+navBurger.onclick = e=>{ e.stopPropagation(); setNavOpen(!document.body.classList.contains('nav-open')); };
+// Al elegir un destino el menú se cierra (el botón de comparaciones solo despliega su lista)
+document.getElementById('siteNav').addEventListener('click', e=>{
+  if(e.target.closest('a.site-nav-link, .popular-compare-row')) setNavOpen(false);
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') setNavOpen(false); });
+
+// ---- BUSCADOR DE MODELOS ----
+const normTxt = s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const heroSearch = document.getElementById('heroSearch');
+const heroInput = document.getElementById('heroSearchInput');
+const heroResults = document.getElementById('heroSearchResults');
+let searchHits = [], searchActive = -1;
+function searchCars(q){
+  const toks = normTxt(q).split(/\s+/).filter(Boolean);
+  if(!toks.length) return [];
+  return CARS.filter(c=>{
+    const hay = normTxt(`${c.brand} ${c.name} ${c.trim||''} ${typeLabel(c)||''}`);
+    return toks.every(t=>hay.includes(t));
+  }).sort((a,b)=>b.units-a.units).slice(0,8);
+}
+function renderSearch(){
+  const q = heroInput.value.trim();
+  searchHits = searchCars(q); searchActive = -1;
+  if(!q){ heroSearch.classList.remove('open'); heroResults.innerHTML=''; return; }
+  heroResults.innerHTML = searchHits.length ? searchHits.map((c,i)=>`
+    <button class="search-row" role="option" data-i="${i}">
+      <span><div class="search-row-name">${c.brand} ${c.name}${c.trim?` <small>${c.trim}</small>`:''}</div>
+      <div class="search-row-meta">${cardFuel(c).lbl}${typeLabel(c)?` · ${typeLabel(c)}`:''}</div></span>
+      ${c.price?`<span class="search-row-price">${fmtMoney(c.price)}</span>`:''}
+    </button>`).join('')
+    : `<div class="search-empty">No encontramos "${q.replace(/[<>&"]/g,'')}". Prueba con la marca o el modelo, o <a href="#" id="searchToCatalog" style="color:var(--volt-ink);">explora el catálogo</a>.</div>`;
+  heroSearch.classList.add('open');
+  const toCat = document.getElementById('searchToCatalog');
+  if(toCat) toCat.onclick = e=>{ e.preventDefault(); heroSearch.classList.remove('open'); revealCatalog(true); };
+}
+function pickSearch(i){
+  const c = searchHits[i]; if(!c) return;
+  heroSearch.classList.remove('open'); heroInput.blur();
+  openModal(c.rank);
+}
+heroInput.addEventListener('input', renderSearch);
+heroInput.addEventListener('focus', ()=>{ if(heroInput.value.trim()) renderSearch(); });
+heroInput.addEventListener('keydown', e=>{
+  if(!heroSearch.classList.contains('open')) return;
+  const rows = heroResults.querySelectorAll('.search-row');
+  if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+    e.preventDefault(); if(!rows.length) return;
+    searchActive = (searchActive + (e.key==='ArrowDown'?1:-1) + rows.length) % rows.length;
+    rows.forEach((r,i)=>r.classList.toggle('active', i===searchActive));
+  } else if(e.key==='Enter'){
+    e.preventDefault(); pickSearch(searchActive>=0 ? searchActive : 0);
+  } else if(e.key==='Escape'){ heroSearch.classList.remove('open'); }
+});
+heroResults.addEventListener('click', e=>{ const r = e.target.closest('.search-row'); if(r) pickSearch(+r.dataset.i); });
+document.addEventListener('click', e=>{ if(!heroSearch.contains(e.target)) heroSearch.classList.remove('open'); });
 
 render();
 renderPopularCompares();
