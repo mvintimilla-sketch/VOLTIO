@@ -542,7 +542,7 @@
   .modal-overlay.show{display:flex;align-items:flex-start;justify-content:center;}
   .modal-box{
     background:var(--surface);border:1px solid var(--line);border-radius:18px;
-    max-width:840px;width:100%;margin-top:24px;overflow:hidden;
+    max-width:840px;width:100%;margin-top:24px;overflow:hidden;overflow:clip;
   }
   .modal-hero{position:relative;background:var(--surface-2);}
   .modal-hero img{width:100%;height:340px;object-fit:cover;display:block;}
@@ -608,6 +608,63 @@
   .sim-row.sim-total b{color:var(--volt-ink);font-size:var(--fs-md);}
   .sim-net{display:flex;justify-content:space-between;align-items:center;background:rgba(198,255,61,0.1);border:1px solid rgba(198,255,61,0.35);border-radius:12px;padding:16px 18px;font-family:'Space Grotesk',sans-serif;font-size:var(--fs-md);font-weight:600;color:var(--text);}
   .sim-net b{font-family:'JetBrains Mono',monospace;font-size:var(--fs-xl);color:var(--volt-ink);}
+
+  /* SIMULADOR v2: botones grandes en vez de sliders + barra fija con el resultado */
+  .sim-controls-v2{grid-template-columns:1fr;gap:20px;}
+  .sim-lbl{font-size:var(--fs-base);font-weight:600;color:var(--text);display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  .sim-lbl-val{font-family:'JetBrains Mono',monospace;font-size:var(--fs-sm);color:var(--volt-ink);font-weight:600;}
+  .sim-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+  .sim-chips-3{grid-template-columns:repeat(3,1fr);}
+  .sim-chip{
+    min-height:52px;padding:8px 4px;border-radius:10px;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);color:var(--text);
+    font-family:'Space Grotesk',sans-serif;font-size:var(--fs-md);font-weight:700;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .sim-chip small{font-family:'Inter',sans-serif;font-size:var(--fs-2xs);font-weight:500;color:var(--text-faint);}
+  .sim-chip.on{background:rgba(198,255,61,0.12);border-color:var(--volt);color:var(--volt-ink);}
+  .sim-chip.on small{color:var(--volt-ink);}
+  .sim-stepper{display:flex;align-items:center;gap:8px;margin-top:4px;}
+  .sim-step{
+    width:48px;height:48px;flex-shrink:0;border-radius:10px;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:var(--fs-lg);font-weight:600;
+  }
+  .sim-stepper input[type="number"]{
+    flex:1;min-width:0;height:48px;box-sizing:border-box;text-align:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);
+    font-family:'JetBrains Mono',monospace;font-size:var(--fs-md);
+  }
+  .sim-step-unit{font-size:var(--fs-sm);color:var(--text-faint);white-space:nowrap;}
+  .sim-switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:var(--fs-base);color:var(--text);min-height:44px;}
+  .sim-switch input{position:absolute;opacity:0;width:1px;height:1px;}
+  .sim-switch-track{position:relative;flex-shrink:0;width:48px;height:28px;border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:background .15s ease;}
+  .sim-switch-track::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--text-faint);transition:transform .15s ease, background .15s ease;}
+  .sim-switch input:checked + .sim-switch-track{background:rgba(198,255,61,0.2);border-color:var(--volt);}
+  .sim-switch input:checked + .sim-switch-track::after{transform:translateX(20px);background:var(--volt);}
+  .sim-switch input:focus-visible + .sim-switch-track{outline:2px solid var(--volt);outline-offset:2px;}
+  .sim-pico{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+  .sim-pico label{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);color:var(--text-dim);}
+  .sim-pico input{height:44px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:0 12px;font-family:'JetBrains Mono',monospace;font-size:var(--fs-base);}
+  .sim-sticky{
+    position:sticky;bottom:0;z-index:6;margin:18px -28px -28px;padding:12px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--surface-2);border-top:1px solid rgba(198,255,61,0.35);
+    box-shadow:0 -8px 24px rgba(0,0,0,0.35);
+  }
+  .sim-sticky-nums{display:flex;gap:20px;}
+  .sim-sticky-nums div{display:flex;flex-direction:column;}
+  .sim-sticky-nums span{font-size:var(--fs-xs);color:var(--text-dim);}
+  .sim-sticky-nums b{font-family:'JetBrains Mono',monospace;font-size:var(--fs-lg);color:var(--volt-ink);}
+  .sim-sticky-nums div + div b{color:var(--text);}
+  .sim-sticky-btn{background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font-family:'Inter',sans-serif;font-size:var(--fs-sm);font-weight:600;cursor:pointer;white-space:nowrap;}
+  @media(max-width:640px){
+    .sim-chips{gap:6px;}
+    .sim-chip{font-size:var(--fs-base);min-height:50px;}
+    .sim-sticky{margin:18px -16px -24px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+    .sim-sticky-nums{gap:16px;}
+  }
+  @media print{ .sim-sticky{display:none !important;} }
 
   /* GUÍA DE COMPRA — "¿Qué auto te conviene?" (en línea, sin modal) */
   .guide{
@@ -2465,29 +2522,43 @@ function openSimulator(rank){
       </div>
       <div class="sim-price">Precio: <b>${fmtMoney(c.price)}</b>${c.priceExact?'':' <span style="color:var(--amber);font-size:var(--fs-sm);">(aprox.)</span>'}</div>
 
-      <div class="sim-controls">
+      <div class="sim-controls sim-controls-v2">
         <div class="sim-field">
-          <label>Plazo: <b id="simTermVal">48</b> meses</label>
-          <input type="range" id="simTerm" min="12" max="72" step="6" value="48">
+          <div class="sim-lbl">Plazo del crédito</div>
+          <input type="hidden" id="simTerm" value="48">
+          <div class="sim-chips" data-target="simTerm">
+            ${[24,36,48,60,72].map(v=>`<button type="button" class="sim-chip ${v===48?'on':''}" data-v="${v}" aria-pressed="${v===48}">${v}<small>meses</small></button>`).join('')}
+          </div>
         </div>
         <div class="sim-field">
-          <label>Entrada: <b id="simDownVal">20</b>%</label>
-          <input type="range" id="simDown" min="0" max="50" step="5" value="20">
+          <div class="sim-lbl">Entrada <span class="sim-lbl-val" id="simDownAmt"></span></div>
+          <input type="hidden" id="simDown" value="20">
+          <div class="sim-chips" data-target="simDown">
+            ${[10,20,30,40,50].map(v=>`<button type="button" class="sim-chip ${v===20?'on':''}" data-v="${v}" aria-pressed="${v===20}">${v}%</button>`).join('')}
+          </div>
         </div>
         <div class="sim-field">
-          <label>Km recorridos al mes</label>
-          <input type="number" id="simKm" value="1200" min="0" step="100">
+          <div class="sim-lbl">¿Cuánto manejas al mes?</div>
+          <div class="sim-chips sim-chips-3" data-target="simKm">
+            ${[[600,'Poco'],[1200,'Normal'],[2000,'Mucho']].map(([v,l])=>`<button type="button" class="sim-chip ${v===1200?'on':''}" data-v="${v}" aria-pressed="${v===1200}">${l}<small>${fmtMoney(v).slice(1)} km</small></button>`).join('')}
+          </div>
+          <div class="sim-stepper">
+            <button type="button" class="sim-step" data-step="-100" aria-label="Restar 100 km">−</button>
+            <input type="number" id="simKm" value="1200" min="0" step="100" inputmode="numeric" aria-label="Km recorridos al mes">
+            <span class="sim-step-unit">km/mes</span>
+            <button type="button" class="sim-step" data-step="100" aria-label="Sumar 100 km">+</button>
+          </div>
         </div>
         ${c.fuelType==='EV' ? `
-        <div class="sim-field sim-checkbox">
-          <label><input type="checkbox" id="simQuito"> Vivo en Quito y evitaría pico y placa con este auto</label>
-          <div id="simPicoInputs" style="display:none;gap:10px;margin-top:8px;">
-            <div><label style="font-size:var(--fs-sm);">Días afectados / mes</label><input type="number" id="simPicoDays" value="4" min="0" max="20" style="width:70px;"></div>
-            <div><label style="font-size:var(--fs-sm);">Costo evitado por día ($)</label><input type="number" id="simPicoCost" value="6" min="0" style="width:70px;"></div>
+        <div class="sim-field">
+          <label class="sim-switch"><input type="checkbox" id="simQuito"><span class="sim-switch-track" aria-hidden="true"></span><span>Vivo en Quito: este auto me libra del pico y placa</span></label>
+          <div id="simPicoInputs" class="sim-pico" style="display:none;">
+            <label>Días afectados al mes<input type="number" id="simPicoDays" value="4" min="0" max="20" inputmode="numeric"></label>
+            <label>Lo que te cuesta cada día ($)<input type="number" id="simPicoCost" value="6" min="0" inputmode="numeric"></label>
           </div>
         </div>` : `
-        <div class="sim-field" style="grid-column:span 2;">
-          <p style="font-size:var(--fs-sm);color:var(--text-faint);margin:0;">Este auto no aplica para la exención de pico y placa en Quito — solo los eléctricos 100% puros están exentos.</p>
+        <div class="sim-field">
+          <p style="font-size:var(--fs-sm);color:var(--text-faint);margin:0;">Este auto no aplica para la exención de pico y placa en Quito: solo los eléctricos 100% puros están exentos.</p>
         </div>`}
       </div>
 
@@ -2500,15 +2571,44 @@ function openSimulator(rank){
       <p style="font-size:var(--fs-xs);color:var(--text-faint);margin-top:14px;line-height:1.6;">
         Tasa fija referencial 15,6% anual, sistema de amortización francés. Seguro estimado con prima de 2,9% anual sobre el valor asegurado, aplicando depreciación estándar de la industria (0% año 1, -10% año 2, -20% año 3, -30% año 4, -40% año 5, -50% año 6+) y promediado en una cuota fija mensual. Ahorros de combustible, mantenimiento, matrícula y pico y placa son estimaciones referenciales, no ofertas de ninguna entidad financiera o aseguradora.
       </p>
+
+      <!-- Barra fija: el resultado se ve siempre mientras se ajustan los controles -->
+      <div class="sim-sticky" id="simSticky">
+        <div class="sim-sticky-nums">
+          <div><span>Cuota mensual</span><b id="simStickyPay"></b></div>
+          <div id="simStickyNetWrap"><span>Con ahorros</span><b id="simStickyNet"></b></div>
+        </div>
+        <button type="button" class="sim-sticky-btn" id="simStickyDetail">Ver detalle ↓</button>
+      </div>
     </div>
   `;
   document.getElementById('modalOverlay').classList.add('show');
+  // Siempre arranca arriba, en los controles (antes heredaba el scroll de la ficha)
+  document.getElementById('modalOverlay').scrollTop = 0;
+  document.getElementById('modalBox').scrollTop = 0;
   document.getElementById('modalCloseBtn2').onclick = closeModal;
   document.getElementById('simPdfBtn').onclick = ()=>printModal();
-  ['simTerm','simDown','simKm','simQuito','simPicoDays','simPicoCost'].forEach(id=>{
+  ['simKm','simQuito','simPicoDays','simPicoCost'].forEach(id=>{
     const el = document.getElementById(id);
-    if(el) el.addEventListener('input', recalcSimulator);
+    if(el) el.addEventListener('input', ()=>{ if(id==='simKm') syncSimChips('simKm'); recalcSimulator(); });
   });
+  // Botones de opción (plazo, entrada, km): marcan su valor en el campo oculto o en el de km
+  document.querySelectorAll('#modalBox .sim-chips').forEach(group=>{
+    group.addEventListener('click', e=>{
+      const b = e.target.closest('.sim-chip'); if(!b) return;
+      document.getElementById(group.dataset.target).value = b.dataset.v;
+      syncSimChips(group.dataset.target);
+      recalcSimulator();
+    });
+  });
+  document.querySelectorAll('#modalBox .sim-step').forEach(b=>{
+    b.onclick = ()=>{
+      const km = document.getElementById('simKm');
+      km.value = Math.max(0, (parseFloat(km.value)||0) + parseInt(b.dataset.step));
+      syncSimChips('simKm'); recalcSimulator();
+    };
+  });
+  document.getElementById('simStickyDetail').onclick = ()=>document.getElementById('simResult').scrollIntoView({behavior:'smooth', block:'start'});
   if(document.getElementById('simQuito')){
     document.getElementById('simQuito').addEventListener('change', (e)=>{
       document.getElementById('simPicoInputs').style.display = e.target.checked ? 'flex' : 'none';
@@ -2527,11 +2627,9 @@ function recalcSimulator(){
   const picoDays = parseFloat(document.getElementById('simPicoDays')?.value) || 0;
   const picoCost = parseFloat(document.getElementById('simPicoCost')?.value) || 0;
 
-  document.getElementById('simTermVal').textContent = term;
-  document.getElementById('simDownVal').textContent = downPct;
-
   const price = c.price;
   const downAmount = price * (downPct/100);
+  document.getElementById('simDownAmt').textContent = fmtMoney(downAmount);
   const principal = price - downAmount;
   const creditPayment = frenchPayment(principal, LOAN_RATE_ANNUAL, term);
   const insurancePayment = avgMonthlyInsurance(price, term);
@@ -2572,6 +2670,18 @@ function recalcSimulator(){
       <b>${m2(netCost)}</b>
     </div>
   `;
+  document.getElementById('simStickyPay').textContent = fmtMoney(totalPayment);
+  document.getElementById('simStickyNet').textContent = fmtMoney(netCost);
+  document.getElementById('simStickyNetWrap').style.display = totalSavings > 0 ? '' : 'none';
+}
+// Marca el botón que coincide con el valor actual (en km, ninguno si se escribió una cifra propia)
+function syncSimChips(target){
+  const val = document.getElementById(target).value;
+  document.querySelectorAll(`#modalBox .sim-chips[data-target="${target}"] .sim-chip`).forEach(b=>{
+    const on = b.dataset.v === String(val);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
+  if(target==='simKm') document.getElementById('simKm').value = val;
 }
 function slugTitle(s){
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'');
