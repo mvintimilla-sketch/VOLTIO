@@ -122,8 +122,6 @@
     body.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
     body.nav-open .nav-burger span:nth-child(2){opacity:0;}
     body.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-    /* En celular el botón de la guía sobra: la guía empieza justo debajo */
-    #openWizardBtn{display:none;}
     .site-nav{display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 10px;}
     body.nav-open .site-nav{display:flex;}
     .site-nav-link{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-md);}
@@ -755,6 +753,9 @@
       border-radius:0 0 var(--radius) var(--radius);
     }
     .guide-nav-main .btn-wizard{width:100%;justify-content:center;margin-top:0;}
+    /* Hasta elegir una opción, "Continuar" no aparece ni tapa las opciones; al elegir, aparece fijo abajo */
+    .guide-nav-main:not(.ready){position:static;background:none;margin:16px 0 0;padding:0;}
+    .guide-nav-main:not(.ready) .btn-wizard{display:none;}
     .guide-options.guide-styles{grid-template-columns:repeat(2,1fr);}
   }
 
@@ -838,6 +839,75 @@
   }
   body{overflow-x:hidden;overflow-x:clip;}
   .wrap{overflow-x:hidden;overflow-x:clip;}
+
+  /* ===== BARRA SUPERIOR FIJA (2026-12-02): logo siempre visible, lleva al inicio ===== */
+  :root{--topbar-h:60px;}
+  .topbar{
+    position:sticky;top:0;z-index:35;height:var(--topbar-h);box-sizing:border-box;
+    display:flex;align-items:center;gap:24px;
+    margin:0 -24px;padding:0 24px;
+    background:rgba(11,29,38,0.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .brand-volt{font-size:var(--fs-xl);}
+  .topbar .site-nav{flex:1;border-bottom:none;padding:0;flex-wrap:nowrap;gap:22px;}
+  .topbar-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .topbar .country-select{position:relative;top:auto;right:auto;}
+  .topbar .nav-compares-panel{top:calc(100% + 14px);}
+  header.hero{padding:40px 0 36px;}
+  .filters{top:var(--topbar-h);}
+  .guide, #catalogSection, .faq-section, #faq-electricos, #faq-hibridos, #blog{scroll-margin-top:calc(var(--topbar-h) + 12px);}
+  .filters-toggle{display:none;}
+  @media(max-width:900px){
+    .topbar .site-nav-link{font-size:var(--fs-sm);}
+    .topbar .site-nav{gap:14px;}
+  }
+  @media(max-width:640px){
+    :root{--topbar-h:56px;}
+    .topbar{margin:0 -16px;padding:0 16px;gap:10px;}
+    .topbar .brand-volt{font-size:26px;}
+    .topbar .country-btn{padding:7px 11px;}
+    .nav-burger{position:static;display:flex;}
+    header.hero{padding:22px 0 24px;}
+    /* Menú ☰: panel que cae desde la barra, también a mitad de página */
+    .topbar .site-nav{
+      display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+      padding:4px 16px 14px;background:var(--bg);border-bottom:1px solid var(--line);
+      max-height:calc(100vh - var(--topbar-h));overflow-y:auto;box-shadow:0 14px 30px rgba(0,0,0,0.45);
+    }
+    body.nav-open .topbar .site-nav{display:flex;}
+    .topbar .site-nav-link{font-size:var(--fs-md);}
+    /* Filtros compactos: una fila con el tipo de motor y un botón que abre el resto */
+    .filters{padding:10px 0;}
+    .filters-main{flex-direction:row !important;align-items:center !important;gap:8px !important;}
+    .filters-main .chip-group{flex:1;min-width:0;gap:5px;}
+    .filters-main .chip{padding:8px 11px;}
+    .filters-toggle{
+      display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+      background:var(--surface);border:1px solid var(--line);border-radius:20px;color:var(--text);
+      padding:9px 14px;font-family:'Inter',sans-serif;font-size:var(--fs-sm);font-weight:600;cursor:pointer;
+    }
+    .filters.open .filters-toggle{border-color:var(--volt);color:var(--volt-ink);}
+    .filters-badge:not(:empty){background:var(--volt);color:var(--volt-text-on);border-radius:10px;padding:1px 7px;font-size:var(--fs-xs);font-weight:700;}
+    .filters-more{display:none;padding-top:10px;max-height:calc(100vh - var(--topbar-h) - 70px);overflow-y:auto;}
+    .filters.open .filters-more{display:block;}
+    .price-filter-row{display:grid !important;grid-template-columns:auto 1fr;gap:6px 12px !important;align-items:center;}
+    .price-filter-row .price-slider{grid-column:1 / -1;grid-row:2;height:28px;}
+    .price-filter-row .price-values{justify-self:end;}
+  }
+
+  /* ===== LETRA MÁS GRANDE Y CON MÁS CONTRASTE (estilo Amazon) ===== */
+  :root{
+    --text-dim:#B3C1C6;
+    --text-faint:#98AAB2;
+    --fs-2xs:10px; --fs-xs:11.5px; --fs-sm:13px; --fs-base:14.5px; --fs-md:17px;
+  }
+  @media(max-width:640px){
+    :root{
+      --fs-2xs:11px; --fs-xs:12.5px; --fs-sm:14px; --fs-base:16px; --fs-md:18px;
+      --fs-lg:21px; --fs-xl:26px; --fs-2xl:30px;
+    }
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -879,29 +949,42 @@
 
 <div class="wrap" id="top">
 
-  <header class="hero">
-    <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
-    <div class="country-select" id="countrySelect">
-      <button class="country-btn" id="countryBtn">🇪🇨 Ecuador <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="country-dropdown" id="countryDropdown">
-        <div class="country-option" id="countryOptionEC">🇪🇨 Ecuador</div>
-        <div class="country-option disabled">🇨🇴 Colombia <span>Próximamente</span></div>
-        <div class="country-option disabled">🇵🇪 Perú <span>Próximamente</span></div>
-        <div class="country-option disabled">🇨🇱 Chile <span>Próximamente</span></div>
-        <div class="country-option disabled">🇲🇽 México <span>Próximamente</span></div>
+  <!-- Barra superior fija: el logo siempre visible y siempre lleva al inicio -->
+  <div class="topbar" id="topbar">
+    <a class="brand" href="./" id="brandHome" aria-label="Voltio: ir al inicio"><span class="brand-volt">VOLTIO</span></a>
+    <nav class="site-nav" id="siteNav" aria-label="Secciones">
+      <a href="#guia" class="site-nav-link">Guía de compra</a>
+      <div class="nav-compares" id="navCompares">
+      <button class="site-nav-link nav-compares-btn" id="navComparesBtn" aria-expanded="false" aria-controls="popularComparesGrid">Comparaciones populares <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-compares-panel" id="popularComparesGrid" role="menu"></div>
       </div>
+      <a href="#" class="site-nav-link" id="navCatalogLink">Catálogo completo</a>
+      <a href="#faq-electricos" class="site-nav-link">Preguntas frecuentes</a>
+      <a href="#blog" class="site-nav-link">Blog</a>
+      </nav>
+    <div class="topbar-right">
+      <div class="country-select" id="countrySelect">
+        <button class="country-btn" id="countryBtn">🇪🇨 Ecuador <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="country-dropdown" id="countryDropdown">
+          <div class="country-option" id="countryOptionEC">🇪🇨 Ecuador</div>
+          <div class="country-option disabled">🇨🇴 Colombia <span>Próximamente</span></div>
+          <div class="country-option disabled">🇵🇪 Perú <span>Próximamente</span></div>
+          <div class="country-option disabled">🇨🇱 Chile <span>Próximamente</span></div>
+          <div class="country-option disabled">🇲🇽 México <span>Próximamente</span></div>
+        </div>
+      </div>
+  <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
     </div>
+  </div>
+
+  <header class="hero">
     <div>
-      <div class="brand-row">
-        <a class="brand" href="./" id="brandHome" aria-label="Voltio: ir al inicio"><span class="brand-volt">VOLTIO</span></a>
-      </div>
       <h1 class="title">El comparador <em>más completo</em> de autos eléctricos e híbridos</h1>
       <div class="hero-search" id="heroSearch">
         <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <input type="search" id="heroSearchInput" placeholder="Busca un modelo: Yuan Pro, Tiggo 7, RAV4…" autocomplete="off" aria-label="Buscar un modelo" aria-controls="heroSearchResults">
         <div class="hero-search-results" id="heroSearchResults" role="listbox"></div>
       </div>
-      <button class="btn-wizard" id="openWizardBtn">🎯 ¿Qué auto te conviene?</button>
     </div>
     <div class="hero-stat" id="heroStat" style="display:none;">
       <div class="num">24%</div>
@@ -909,16 +992,6 @@
     </div>
   </header>
 
-  <nav class="site-nav" id="siteNav">
-    <a href="#guia" class="site-nav-link">Guía de compra</a>
-    <div class="nav-compares" id="navCompares">
-      <button class="site-nav-link nav-compares-btn" id="navComparesBtn" aria-expanded="false" aria-controls="popularComparesGrid">Comparaciones populares <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="nav-compares-panel" id="popularComparesGrid" role="menu"></div>
-    </div>
-    <a href="#" class="site-nav-link" id="navCatalogLink">Catálogo completo</a>
-    <a href="#faq-electricos" class="site-nav-link">Preguntas frecuentes</a>
-    <a href="#blog" class="site-nav-link">Blog</a>
-  </nav>
 
   <section class="guide" id="guia" aria-labelledby="guideTitle">
     <div id="guideRoot" aria-live="polite"></div>
@@ -933,10 +1006,13 @@
   </div>
 
   <div id="catalogSection" style="display:none;">
-  <div class="filters">
-    <div class="filters-inner">
+  <div class="filters" id="filtersBar">
+    <div class="filters-inner filters-main">
       <div class="chip-group" id="fuelChips"></div>
-      <div class="sep"></div>
+      <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filtersMore">Filtros<span class="filters-badge" id="filtersBadge"></span></button>
+    </div>
+    <div class="filters-more" id="filtersMore">
+    <div class="filters-inner">
       <select id="brandSelect"></select>
       <select id="bodySelect"></select>
       <div class="sep"></div>
@@ -960,6 +1036,7 @@
         <input type="range" id="priceMax" min="14000" max="70000" step="1000" value="70000">
       </div>
       <span class="price-values" id="priceValues">$14.000 – $70.000</span>
+    </div>
     </div>
   </div>
 
@@ -1921,6 +1998,7 @@ function render(){
   document.getElementById('grid').innerHTML = list.map(cardHTML).join('');
   document.getElementById('countNote').textContent = `${list.length} modelo${list.length!==1?'s':''}` +
     (hiddenNoPrice ? ` · ${hiddenNoPrice} sin precio publicado no se muestran` : '');
+  if(typeof updateFiltersBadge==='function') updateFiltersBadge();
   document.querySelectorAll('[data-select]').forEach(btn=>{
     btn.onclick = ()=>toggleSelect(parseInt(btn.dataset.select));
   });
@@ -2388,7 +2466,7 @@ function renderGuide(){
         ${st.opts.map(o=>`<button class="guide-option ${a[st.key]===o.v?'selected':''}" data-gval="${o.v}" aria-pressed="${a[st.key]===o.v}">${o.lbl}${o.sub?`<small>${o.sub}</small>`:''}</button>`).join('')}
       </div>`}
       ${st.quito ? `<label class="guide-check"><input type="checkbox" id="guideQuito" ${guideState.quito?'checked':''}> Vivo o trabajo en Quito (pico y placa)</label>` : ''}
-      <div class="guide-nav guide-nav-main">
+      <div class="guide-nav guide-nav-main ${guideAnswered(st)?'ready':''}" id="guideNavMain">
         <button class="btn-wizard" id="guideNext" ${guideAnswered(st)?'':'disabled'}>${step===GUIDE_STEPS.length-1?'Ver mi resultado →':'Continuar →'}</button>
         ${st.multi ? `<button class="guide-link" id="guideAny">Me da igual el estilo</button>` : ''}
         ${step>0 ? `<button class="guide-link" id="guideBack">← Volver</button>` : ''}
@@ -2398,7 +2476,7 @@ function renderGuide(){
       btn.onclick = ()=>{
         a[st.key] = btn.dataset.gval;
         root.querySelectorAll('[data-gval]').forEach(b=>{ const on = b===btn; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', String(on)); });
-        document.getElementById('guideNext').disabled = false;
+        document.getElementById('guideNext').disabled = false; document.getElementById('guideNavMain').classList.add('ready');
       };
     });
     // Pregunta de estilo: selección múltiple
@@ -2408,7 +2486,7 @@ function renderGuide(){
         a.styles = cur.includes(v) ? cur.filter(x=>x!==v) : [...cur, v];
         const on = a.styles.includes(v);
         btn.classList.toggle('selected', on); btn.setAttribute('aria-pressed', String(on));
-        document.getElementById('guideNext').disabled = !a.styles.length;
+        document.getElementById('guideNext').disabled = !a.styles.length; document.getElementById('guideNavMain').classList.toggle('ready', a.styles.length>0);
       };
     });
     const next = document.getElementById('guideNext');
@@ -2776,7 +2854,6 @@ document.getElementById('countryOptionEC').onclick = ()=>{
   document.getElementById('heroStat').style.display = 'block';
   countrySelect.classList.remove('open');
 };
-document.getElementById('openWizardBtn').onclick = ()=>document.getElementById('guia').scrollIntoView({behavior:'smooth', block:'start'});
 const navCompares = document.getElementById('navCompares');
 document.getElementById('navComparesBtn').onclick = (e)=>{
   e.stopPropagation();
@@ -2797,8 +2874,21 @@ document.getElementById('brandHome').onclick = e=>{
   closeComparesMenu();
   document.getElementById('heroSearch').classList.remove('open');
   if(location.hash) history.replaceState(null, '', location.pathname + location.search);
-  window.scrollTo({top:0, behavior:'smooth'});
+  // Desde lejos (FAQ, blog, catálogo) se salta directo; de cerca, con desplazamiento suave
+  window.scrollTo({top:0, behavior: window.scrollY > 2500 ? 'auto' : 'smooth'});
 };
+
+// ---- FILTROS COMPACTOS (celular): el botón "Filtros" abre marca, tipo, orden y precio ----
+const filtersBar = document.getElementById('filtersBar');
+document.getElementById('filtersToggle').onclick = ()=>{
+  const open = filtersBar.classList.toggle('open');
+  document.getElementById('filtersToggle').setAttribute('aria-expanded', String(open));
+};
+function updateFiltersBadge(){
+  const n = (activeBrand!=='Todas') + (activeBody!=='Todas') + (sortMode!=='sales') +
+            (priceMinVal>14000 || priceMaxVal<70000) + (activeFuel==='HEV' && activeHybridType!=='Todos');
+  document.getElementById('filtersBadge').textContent = n ? String(n) : '';
+}
 
 // ---- MENÚ ☰ (celular) ----
 const navBurger = document.getElementById('navBurger');
